@@ -14,7 +14,7 @@ function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e)
 var profiles = lsGet(PKEY, []);
 var P = null, S = null;
 function blank(){ return {pos:{}, solved:{}, wrong:{}, cleared:{}, time:0, mocks:{}}; }
-function load(id){ S = lsGet(SKEY + id, null) || blank(); ['pos','solved','wrong','cleared','mocks'].forEach(function(k){ if(!S[k]) S[k] = {}; }); if(!S.time) S.time = 0; }
+function load(id){ S = lsGet(SKEY + id, null) || blank(); ['pos','solved','wrong','cleared','mocks'].forEach(function(k){ if(!S[k]) S[k] = {}; }); if(!S.time) S.time = 0; if(!S.m1){ var u = S.pos.u4; if(u != null){ var gone = [14,16,17,18,19,20,21], d = 0; gone.forEach(function(g){ if(g < u) d++; }); S.pos.u4 = gone.indexOf(u) >= 0 ? Math.max(0, u - d) : u - d; } S.m1 = 1; } }
 function save(){ if(P) lsSet(SKEY + P.id, S); }
 
 /* ---------- 유틸 ---------- */
@@ -24,8 +24,9 @@ function toast(t){ var d = document.createElement('div'); d.className = 'toast';
 function fmt(s){ s = Math.floor(s); var h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = s%60; return h + ':' + (m<10?'0':'') + m + ':' + (x<10?'0':'') + x; }
 function isCodey(t){ return /[(){};=\[\]]/.test(t) && /[a-zA-Z_]/.test(t) && !/[가-힣]{4,}/.test(t); }
 function mcqCount(c){ return c.steps.filter(function(s){ return s.t === 'mcq'; }).length; }
-function chPct(c){ var n = 0, ok = 0; c.steps.forEach(function(s, i){ if(s.t === 'mcq'){ n++; if(S.solved[c.id + '-' + i]) ok++; } }); return n ? Math.round(ok * 100 / n) : 0; }
-function findQ(key){ var m = key.match(/^(m\d+)-(\d+)$/); if(m){ var k = +m[1].slice(1) - 1; return BANK.mocks[k] && BANK.mocks[k][+m[2]]; } var i = key.lastIndexOf('-'); var c = CH[key.slice(0, i)]; return c && c.steps[+key.slice(i + 1)]; }
+function skey(c, j){ var s = c.steps[j]; return c.id + '-' + (s && s.k != null ? s.k : j); }
+function chPct(c){ var n = 0, ok = 0; c.steps.forEach(function(s, i){ if(s.t === 'mcq'){ n++; if(S.solved[skey(c, i)]) ok++; } }); return n ? Math.round(ok * 100 / n) : 0; }
+function findQ(key){ var m = key.match(/^(m\d+)-(\d+)$/); if(m){ var k = +m[1].slice(1) - 1; return BANK.mocks[k] && BANK.mocks[k][+m[2]]; } var i = key.lastIndexOf('-'); var c = CH[key.slice(0, i)]; if(!c) return; for(var j = 0; j < c.steps.length; j++){ if(skey(c, j) === key) return c.steps[j]; } }
 
 /* ---------- 타이머 ---------- */
 var last = Date.now();
@@ -100,9 +101,9 @@ function openCh(id, idx){
   renderStep();
 }
 function renderStep(){
-  var c = CH[view.ch], i = view.idx, s = c.steps[i], key = c.id + '-' + i;
+  var c = CH[view.ch], i = view.idx, s = c.steps[i], key = skey(c, i);
   if(i >= c.steps.length) return chDone();
-  var dots = '<div class="dots">' + c.steps.map(function(x, j){ return '<i class="' + (j === i ? 'cur' : (j < i || S.solved[c.id + '-' + j] ? 'd' : '')) + '"></i>'; }).join('') + '</div>';
+  var dots = '<div class="dots">' + c.steps.map(function(x, j){ return '<i class="' + (j === i ? 'cur' : (j < i || S.solved[skey(c, j)] ? 'd' : '')) + '"></i>'; }).join('') + '</div>';
   var h = '<div class="muted" style="margin-bottom:6px">' + esc(c.title) + '</div>' + dots;
   if(s.t === 'card'){
     h += '<div class="card"><div class="tag">핵심 정리</div><h2>' + esc(s.title) + '</h2><ul>' + (s.points || []).map(function(p){ return '<li>' + md(p) + '</li>'; }).join('') + '</ul>' + (s.code ? '<pre>' + esc(s.code) + '</pre>' : '') + (s.src ? '<div class="src">' + esc(s.src) + '</div>' : '') + '</div>';
