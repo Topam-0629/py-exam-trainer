@@ -146,6 +146,7 @@ function chDone(){
 function qHtml(s, label){
   var code = s.code ? '<pre>' + esc(s.code) + '</pre>' : '';
   var box = s.box ? '<div class="box">' + md(s.box) + '</div>' : '';
+  if(s.table) box = '<pre class="tbl">' + esc(s.table) + '</pre>' + box;
   var chs = s.choices.map(function(t, k){ return '<button class="c' + (isCodey(t) ? ' code' : '') + '" data-k="' + k + '"><span class="n">' + (k + 1) + '</span><span>' + md(t) + '</span></button>'; }).join('');
   return '<div class="card"><div class="tag q">' + label + '</div><div class="q">' + md(s.q) + '</div>' + box + code + '<div class="chs">' + chs + '</div><div id="fb"></div>' + (s.src ? '<div class="src">' + esc(s.src) + '</div>' : '') + '</div>';
 }
