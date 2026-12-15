@@ -14,7 +14,7 @@ function lsSet(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e)
 var profiles = lsGet(PKEY, []);
 var P = null, S = null;
 function blank(){ return {pos:{}, solved:{}, wrong:{}, cleared:{}, time:0, mocks:{}}; }
-function load(id){ S = lsGet(SKEY + id, null) || blank(); ['pos','solved','wrong','cleared','mocks'].forEach(function(k){ if(!S[k]) S[k] = {}; }); if(!S.time) S.time = 0; if(!S.m1){ var u = S.pos.u4; if(u != null){ var gone = [14,16,17,18,19,20,21], d = 0; gone.forEach(function(g){ if(g < u) d++; }); S.pos.u4 = gone.indexOf(u) >= 0 ? Math.max(0, u - d) : u - d; } S.m1 = 1; } }
+function load(id){ S = lsGet(SKEY + id, null) || blank(); ['pos','solved','wrong','cleared','mocks'].forEach(function(k){ if(!S[k]) S[k] = {}; }); if(!S.time) S.time = 0; if(!S.m1){ var u = S.pos.u4; if(u != null){ var gone = [14,16,17,18,19,20,21], d = 0; gone.forEach(function(g){ if(g < u) d++; }); S.pos.u4 = gone.indexOf(u) >= 0 ? Math.max(0, u - d) : u - d; } S.m1 = 1; } if(!S.m2){ if(S.pos.suhang != null && S.pos.suhang > 10) S.pos.suhang++; S.m2 = 1; } }
 function save(){ if(P) lsSet(SKEY + P.id, S); }
 
 /* ---------- 유틸 ---------- */
