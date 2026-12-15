@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>소프트웨어와 생활 기말 대비</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--bg:#060807;--panel:#0c110f;--panel2:#111814;--raise:#16201b;--line:#1f2c25;--line2:#2a3a31;--fg:#e9f5ee;--fg2:#b9cdc2;--dim:#7d9488;--accent:#1cf28a;--accent2:#0fbf6a;--accent-ink:#02160b;--glow:rgba(28,242,138,.28);--gold:#ffd34a;--bad:#ff5468;--bad-bg:rgba(255,84,104,.12);--good-bg:rgba(28,242,138,.10);--code:#080c0a;
+--f-display:"Black Han Sans","Noto Sans KR",system-ui,sans-serif;--f-body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body{background:radial-gradient(1200px 500px at 50% -200px,rgba(28,242,138,.10),transparent 70%),var(--bg);min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:10px 20px;background:rgba(6,8,7,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.logo{font-family:var(--f-display);font-size:22px;color:var(--accent);letter-spacing:.5px;text-shadow:0 0 18px var(--glow);cursor:pointer;white-space:nowrap}
+.logo small{color:var(--dim);font-family:var(--f-body);font-size:13px;margin-left:8px;text-shadow:none}
+.sp{flex:1}
+.pill{display:flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;background:var(--panel);font-size:14px;color:var(--fg2);white-space:nowrap}
+.pill b{font-family:var(--f-mono);color:var(--accent);font-size:15px}
+.pill button{background:none;border:0;color:var(--dim);font-size:13px;padding:0 2px}
+.pill button:hover{color:var(--fg)}
+main{max-width:860px;margin:0 auto;padding:26px 20px 120px}
+h1{font-family:var(--f-display);font-weight:400;font-size:34px;margin:6px 0 4px;color:var(--fg)}
+h1 em{font-style:normal;color:var(--accent);text-shadow:0 0 20px var(--glow)}
+.sub{color:var(--dim);margin:0 0 22px;font-size:15px}
+.grid{display:grid;gap:10px}
+.ch{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left;width:100%;transition:.15s}
+.ch:hover{border-color:var(--accent2);background:var(--panel2)}
+.ch .no{font-family:var(--f-display);font-size:20px;color:var(--accent);width:34px;text-align:center}
+.ch .tt{flex:1}.ch .tt div{font-weight:700}.ch .tt span{font-size:13px;color:var(--dim)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;width:120px}
+.bar i{display:block;height:100%;background:var(--accent);box-shadow:0 0 10px var(--glow)}
+.ch .pct{font-family:var(--f-mono);font-size:13px;color:var(--fg2);width:44px;text-align:right}
+.ch.done{border-color:rgba(28,242,138,.45)}
+.ch.mock .no{color:var(--gold)}
+.sec{margin:26px 0 10px;color:var(--fg2);font-weight:700;font-size:14px;letter-spacing:.5px}
+.card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:22px 24px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--good-bg);color:var(--accent);border:1px solid rgba(28,242,138,.35);margin-bottom:10px}
+.tag.q{background:rgba(255,211,74,.10);color:var(--gold);border-color:rgba(255,211,74,.35)}
+.card h2{margin:0 0 12px;font-size:23px;line-height:1.4}
+.card ul{margin:0;padding-left:0;list-style:none}
+.card li{position:relative;padding:7px 0 7px 22px;border-bottom:1px dashed var(--line);color:var(--fg)}
+.card li:last-child{border-bottom:0}
+.card li:before{content:"";position:absolute;left:4px;top:17px;width:7px;height:7px;border-radius:2px;background:var(--accent);box-shadow:0 0 8px var(--glow)}
+b,strong{color:var(--accent);font-weight:700}
+pre{background:var(--code);border:1px solid var(--line2);border-radius:12px;padding:14px 16px;font-family:var(--f-mono);font-size:14.5px;line-height:1.55;overflow-x:auto;margin:14px 0 4px;color:#d6f5e4;white-space:pre}
+.box{border:1px solid var(--line2);background:var(--panel2);border-radius:12px;padding:12px 16px;margin:12px 0 4px;white-space:pre-wrap;color:var(--fg2);font-size:15.5px}
+.src{margin-top:12px;font-size:12.5px;color:var(--dim)}
+.q{font-size:19px;font-weight:700;line-height:1.5;margin:0 0 6px}
+.chs{display:grid;gap:8px;margin-top:16px}
+.c{display:flex;gap:12px;align-items:flex-start;text-align:left;padding:12px 14px;border:1px solid var(--line2);border-radius:12px;background:var(--raise);transition:.12s;white-space:pre-wrap;font-family:var(--f-body)}
+.c:hover:not(:disabled){border-color:var(--accent2)}
+.c .n{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:14px;font-weight:700;color:var(--fg2);margin-top:1px}
+.c.ok{border-color:var(--accent);background:var(--good-bg)}.c.ok .n{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.c.no{border-color:var(--bad);background:var(--bad-bg)}.c.no .n{background:var(--bad);color:#fff;border-color:var(--bad)}
+.c.sel{border-color:var(--gold);background:rgba(255,211,74,.08)}.c.sel .n{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.c:disabled{cursor:default}
+.c.code{font-family:var(--f-mono);font-size:14.5px}
+.fb{margin-top:14px;padding:12px 16px;border-radius:12px;font-size:15.5px}
+.fb.ok{background:var(--good-bg);border:1px solid rgba(28,242,138,.4)}
+.fb.no{background:var(--bad-bg);border:1px solid rgba(255,84,104,.45)}
+.fb .h{font-weight:900;margin-bottom:4px}.fb.ok .h{color:var(--accent)}.fb.no .h{color:var(--bad)}
+.todo{margin:0 0 12px;padding:9px 14px;border-left:3px solid var(--gold);background:rgba(255,211,74,.06);border-radius:0 10px 10px 0;font-size:14.5px;color:var(--fg2)}
+.todo b{color:var(--gold)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:rgba(6,8,7,.95);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav .in{max-width:860px;margin:0 auto;padding:12px 20px;display:flex;gap:10px;align-items:center}
+.btn{padding:11px 20px;border-radius:12px;border:1px solid var(--line2);background:var(--panel2);font-weight:700}
+.btn:hover:not(:disabled){border-color:var(--accent2)}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:0 0 22px var(--glow)}
+.btn.pri:hover:not(:disabled){filter:brightness(1.08)}
+.btn:disabled{opacity:.35;cursor:not-allowed;box-shadow:none}
+.prog{flex:1;text-align:center;color:var(--dim);font-size:14px;font-family:var(--f-mono)}
+.dots{display:flex;gap:3px;flex-wrap:wrap;margin:0 0 16px}
+.dots i{width:14px;height:6px;border-radius:3px;background:var(--line2)}
+.dots i.d{background:var(--accent2)}.dots i.cur{background:var(--gold)}
+.big{font-family:var(--f-display);font-size:64px;color:var(--accent);text-shadow:0 0 30px var(--glow);line-height:1}
+.mgrid{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.mgrid button{width:40px;height:36px;border-radius:9px;border:1px solid var(--line2);background:var(--raise);font-family:var(--f-mono);font-size:13px}
+.mgrid button.a{border-color:var(--gold);color:var(--gold)}
+.mgrid button.cur{background:var(--gold);color:#1a1300}
+.mgrid button.ok{border-color:var(--accent);color:var(--accent)}
+.mgrid button.no{border-color:var(--bad);color:var(--bad);background:var(--bad-bg)}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.75);display:grid;place-items:center;padding:20px}
+.ov .card{max-width:440px;width:100%}
+input[type=text]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--code);color:var(--fg);font:inherit;font-size:17px;margin:10px 0}
+input[type=text]:focus{outline:none;border-color:var(--accent)}
+.plist{display:grid;gap:8px;margin:12px 0}
+.plist button{display:flex;justify-content:space-between;padding:11px 14px;border-radius:12px;border:1px solid var(--line2);background:var(--raise);text-align:left}
+.plist button:hover{border-color:var(--accent2)}
+.plist span{color:var(--dim);font-size:13px}
+.muted{color:var(--dim);font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:30;background:var(--raise);border:1px solid var(--accent2);padding:10px 18px;border-radius:12px;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media (max-width:600px){html,body{font-size:16px}header{gap:8px;padding:10px 12px}.logo{font-size:19px}.pill{padding:4px 9px;font-size:13px}#tmr{display:none}#whoname{max-width:64px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}main{padding:20px 14px 120px}.logo small{display:none}.bar{width:60px}h1{font-size:28px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="home">SW&amp;생활 기말<small>객관식 대비</small></div>
+  <div class="sp"></div>
+  <div class="pill" title="공부한 시간">⏱ <b id="tm">0:00:00</b><button id="tmr" title="타이머 0으로">초기화</button></div>
+  <div class="pill" id="who" style="cursor:pointer" title="프로필 바꾸기">👤 <span id="whoname">-</span></div>
+</header>
+<main id="main"></main>
+<div class="nav" id="nav" hidden><div class="in">
+  <button class="btn" id="prev">← 이전</button>
+  <div class="prog" id="prog"></div>
+  <button class="btn pri" id="next">다음 →</button>
+</div></div>
+<div class="ov" id="ov" hidden></div>
+<script src="bank.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
